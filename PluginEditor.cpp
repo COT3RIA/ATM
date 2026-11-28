@@ -281,13 +281,6 @@ void NoteRoll::paint (juce::Graphics& g)
     auto bounds = getLocalBounds().toFloat();
     const auto ink = juce::Colours::white;
 
-    // the blue ATM screen
-    g.setGradientFill (juce::ColourGradient (juce::Colour (0xff1a6cf0), 0.0f, 0.0f, juce::Colour (0xff0a3aa6), 0.0f, bounds.getBottom(), false));
-    g.fillRoundedRectangle (bounds, 6.0f);
-    g.setGradientFill (juce::ColourGradient (juce::Colour (0x40ffffff), bounds.getCentreX(), bounds.getY() - 20.0f,
-                                             juce::Colour (0x00ffffff), bounds.getCentreX(), bounds.getBottom() * 0.7f, true));
-    g.fillRoundedRectangle (bounds, 6.0f);
-
     if (! notes.empty() && total > 0.0)
     {
         auto area = bounds.reduced (8.0f, 10.0f).withTrimmedBottom (22.0f);
@@ -376,6 +369,11 @@ void NoteRoll::paint (juce::Graphics& g)
         const float dropA = 1.0f - labelAlpha;          // the hint fades out while the key labels show
         if (dropA > 0.005f)
         {
+#if ATM_HAS_IDLE
+        static const juce::Image idle = juce::ImageCache::getFromMemory (BinaryData::screen_idle_png, BinaryData::screen_idle_pngSize);
+        g.setOpacity (dropA);
+        g.drawImage (idle, getLocalBounds().toFloat());
+#else
         const float cx = bounds.getCentreX(), cy = bounds.getCentreY() - 22.0f;
         juce::Path arrow;
         arrow.startNewSubPath (cx, cy - 34.0f);
@@ -396,6 +394,7 @@ void NoteRoll::paint (juce::Graphics& g)
         g.setColour (ink.withAlpha (0.85f * dropA));
         g.setFont (juce::Font (juce::FontOptions (19.0f)));
         g.drawText ("MP3 / WAV / FLAC", getLocalBounds().withTrimmedTop (getHeight() - 46).withHeight (26), juce::Justification::centred);
+#endif
         }
     }
 

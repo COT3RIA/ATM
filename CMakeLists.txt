@@ -52,6 +52,12 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/assets/bg_default.jpg")
 else()
     set(ATM_HAS_BG 0)
 endif()
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/assets/screen_idle.png")
+    list(APPEND ATM_BINARY assets/screen_idle.png)          # the idle screen (drop audio here)
+    set(ATM_HAS_IDLE 1)
+else()
+    set(ATM_HAS_IDLE 0)
+endif()
 juce_add_binary_data(AtmAssets SOURCES ${ATM_BINARY})
 set_target_properties(AtmAssets PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 
@@ -78,7 +84,8 @@ target_compile_definitions(AudioToMidi PUBLIC
     JUCE_USE_MP3AUDIOFORMAT=1      # MP3 decoding
     JUCE_USE_FLAC=1                # FLAC decoding
     ATM_HAS_SFX=${ATM_HAS_SFX}
-    ATM_HAS_BG=${ATM_HAS_BG})
+    ATM_HAS_BG=${ATM_HAS_BG}
+    ATM_HAS_IDLE=${ATM_HAS_IDLE})
 
 target_link_libraries(AudioToMidi
     PRIVATE
