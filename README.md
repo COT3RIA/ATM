@@ -32,6 +32,17 @@ The window is an ATM (silver machine with the COTERIA graffiti panel, `assets/at
 * **Lower cabinet**: the Advanced Settings. They appear only after the first conversion (and disappear again after RESET). Besides the slider, every value can be typed: click the number on the right, enter a value (e.g. 0.6 or 250), press Enter; values outside the range are clamped.
 * **Resizable**: drag the bottom-right corner; the whole machine scales and the size is remembered.
 
+## Which mode for which music
+
+Start with NORMAL (the default). If the result is not right, try the mode below. These are starting points from test tracks in each genre, not a rule.
+
+| Music | Start with | If the result is not right |
+|---|---|---|
+| Pop, electronic, house / techno, funk, jazz, old recordings | NORMAL (0.70 / 0.40) | Extra notes: CLEAN. Missing notes: MORE. |
+| Rap, vocals with a beat | CLEAN (0.60 / 0.30) | The beat and noise are less likely to become notes. |
+| Live rock, band recordings, dense mixes | MORE (0.75 / 0.50) | Too many notes: back to NORMAL. |
+| Orchestra, violin, choir, ambient, heavy distorted guitars | STRINGS (0.50 / 0.30) | Notes missing: NORMAL. |
+
 ## Tempo
 
 The MIDI file is written in the tempo of your DAW project (read from the host), so the notes line up with the
