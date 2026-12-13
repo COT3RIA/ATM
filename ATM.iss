@@ -26,7 +26,7 @@ UninstallDisplayName=ATM (COTERIA)
 ; COTERIA logo (files in assets\)
 #ifexist "assets\logo.ico"
 SetupIconFile=assets\logo.ico
-WizardImageFile=assets\wizard_large.bmp
+WizardImageFile=assets\wizard_100.bmp,assets\wizard_125.bmp,assets\wizard_150.bmp,assets\wizard_175.bmp,assets\wizard_200.bmp,assets\wizard_225.bmp,assets\wizard_250.bmp
 WizardSmallImageFile=assets\wizard_small.bmp
 #endif
 
